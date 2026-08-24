@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wardroom — Professional Reading Library for Military Leaders</title>
+<meta name="description" content="A curated digital library of leadership e-books, field studies and articles for military professionals. Download, read, lead.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800&family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --abyss:#050C16;
+  --hull:#0A1626;
+  --deck:#0F2136;
+  --steel:#16304B;
+  --line:rgba(140,175,215,.16);
+  --line-strong:rgba(140,175,215,.30);
+  --brass:#C8A75A;
+  --brass-lit:#E7CE92;
+  --text:#E4EAF3;
+  --muted:#8DA0B8;
+
+  --display:"Saira Condensed",Impact,sans-serif;
+  --serif:"Spectral",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+
+  --shell:1180px;
+  --pad:clamp(20px,5vw,48px);
+  --gap:clamp(28px,4vw,44px);
+  --sec:clamp(72px,10vw,132px);
+  --ease:cubic-bezier(.2,.7,.3,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--abyss);
+  color:var(--text);
+  font-family:var(--serif);
+  font-size:17px;
+  line-height:1.72;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brass-lit);outline-offset:3px;border-radius:2px}
+
+.shell{width:100%;max-width:var(--shell);margin-inline:auto;padding-inline:var(--pad)}
+.section{padding-block:var(--sec);position:relative}
+
+/* shared type */
+.eyebrow{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--brass);margin:0 0 14px;display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--brass);opacity:.7;flex:none}
+.h2{
+  font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.01em;
+  font-size:clamp(2rem,5.2vw,3.15rem);line-height:.98;margin:0 0 18px;
+}
+.lede{color:var(--muted);max-width:56ch;margin:0}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+
+/* ============================================================
+   MASTHEAD
+   ============================================================ */
+.masthead{
+  position:sticky;top:0;z-index:60;
+  background:rgba(5,12,22,.72);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s var(--ease),background .3s var(--ease);
+}
+.masthead.is-stuck{border-bottom-color:var(--line);background:rgba(5,12,22,.93)}
+.masthead .shell{display:flex;align-items:center;justify-content:space-between;gap:20px;height:70px}
+
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.brand-mark{
+  width:34px;height:34px;flex:none;border:1px solid var(--brass);
+  display:grid;place-items:center;position:relative;
+}
+.brand-mark::after{content:"";position:absolute;inset:4px;border:1px solid rgba(200,167,90,.35)}
+.brand-mark span{
+  font-family:var(--display);font-weight:800;font-size:1.05rem;color:var(--brass-lit);
+  line-height:1;position:relative;z-index:1;
+}
+.brand-name{font-family:var(--display);font-weight:700;font-size:1.22rem;letter-spacing:.16em;text-transform:uppercase}
+.brand-sub{display:block;font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-top:-2px}
+
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{
+  font-family:var(--mono);font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;
+  text-decoration:none;color:var(--muted);padding:9px 13px;border-radius:3px;
+  transition:color .2s var(--ease),background .2s var(--ease);
+}
+.nav a:hover{color:var(--text);background:rgba(140,175,215,.07)}
+.nav a.is-active{color:var(--brass-lit)}
+.nav .nav-cta{
+  color:var(--abyss);background:var(--brass);margin-left:8px;font-weight:500;
+}
+.nav .nav-cta:hover{background:var(--brass-lit);color:var(--abyss)}
+
+.burger{
+  display:none;width:42px;height:42px;background:none;border:1px solid var(--line-strong);
+  border-radius:3px;cursor:pointer;padding:0;place-items:center;
+}
+.burger i{display:block;width:17px;height:1.5px;background:var(--text);position:relative;transition:background .2s}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:17px;height:1.5px;background:var(--text);transition:transform .28s var(--ease)}
+.burger i::before{top:-6px}.burger i::after{top:6px}
+.burger[aria-expanded="true"] i{background:transparent}
+.burger[aria-expanded="true"] i::before{transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] i::after{transform:translateY(-6px) rotate(-45deg)}
+
+@media(max-width:900px){
+  .burger{display:grid}
+  .nav{
+    position:fixed;inset:70px 0 auto;flex-direction:column;align-items:stretch;gap:0;
+    background:var(--hull);border-bottom:1px solid var(--line);padding:10px var(--pad) 22px;
+    transform:translateY(-120%);transition:transform .38s var(--ease);
+  }
+  .nav.is-open{transform:translateY(0)}
+  .nav a{padding:14px 2px;border-bottom:1px solid var(--line);font-size:.82rem}
+  .nav .nav-cta{margin:16px 0 0;text-align:center;padding:14px;border-bottom:0}
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{position:relative;padding-block:clamp(56px,9vw,104px) clamp(0px,2vw,16px);overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero-bg .grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(140,175,215,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(140,175,215,.055) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(120% 85% at 62% 12%,#000 0%,transparent 72%);
+  -webkit-mask-image:radial-gradient(120% 85% at 62% 12%,#000 0%,transparent 72%);
+}
+.hero-bg .glow{
+  position:absolute;width:min(760px,92vw);aspect-ratio:1;right:-14%;top:-32%;border-radius:50%;
+  background:radial-gradient(circle,rgba(22,72,128,.42) 0%,rgba(10,22,38,0) 66%);
+  animation:drift 22s var(--ease) infinite alternate;
+}
+.hero-bg svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+@keyframes drift{to{transform:translate3d(-5%,5%,0) scale(1.1)}}
+
+.hero-grid{
+  position:relative;z-index:1;display:grid;gap:var(--gap);
+  grid-template-columns:1.15fr .85fr;align-items:center;
+}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+
+.hero h1{
+  font-family:var(--display);font-weight:800;text-transform:uppercase;
+  font-size:clamp(2.9rem,8.6vw,5.4rem);line-height:.92;letter-spacing:-.005em;margin:0 0 22px;
+}
+.hero h1 em{font-style:normal;color:var(--brass-lit);display:block}
+.hero p.intro{color:var(--muted);font-size:1.06rem;max-width:50ch;margin:0 0 32px}
+
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  padding:15px 26px;border:1px solid var(--brass);background:var(--brass);color:var(--abyss);
+  transition:background .22s var(--ease),color .22s var(--ease),transform .22s var(--ease);
+}
+.btn:hover{background:var(--brass-lit);border-color:var(--brass-lit);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line-strong)}
+.btn.ghost:hover{border-color:var(--brass);color:var(--brass-lit);background:rgba(200,167,90,.07)}
+
+/* featured selection card */
+.selection{
+  position:relative;background:linear-gradient(160deg,var(--deck),var(--hull));
+  border:1px solid var(--line);padding:30px 28px 26px 34px;
+}
+.selection::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:7px;
+  background:linear-gradient(180deg,var(--brass-lit),var(--brass) 45%,#7d6733);
+}
+.selection .tag{
+  font-family:var(--mono);font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--brass);display:block;margin-bottom:16px;
+}
+.selection h3{font-family:var(--serif);font-weight:600;font-size:1.5rem;line-height:1.25;margin:0 0 6px}
+.selection .by{font-family:var(--mono);font-size:.74rem;color:var(--muted);margin:0 0 16px}
+.selection p{font-size:.94rem;color:var(--muted);margin:0 0 22px}
+.selection .meta{
+  display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;
+  border-top:1px solid var(--line);padding-top:16px;
+}
+.selection .callno{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--muted)}
+
+.status-strip{
+  position:relative;z-index:1;margin-top:clamp(44px,7vw,72px);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:6px 34px;padding:14px 0;
+  font-family:var(--mono);font-size:.71rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);
+}
+.status-strip b{color:var(--text);font-weight:500}
+.status-strip .dot{width:6px;height:6px;border-radius:50%;background:var(--brass);display:inline-block;margin-right:9px;vertical-align:1px}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap) clamp(40px,7vw,90px);align-items:start}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+.about-body p{color:var(--muted);margin:0 0 18px}
+.about-body p:last-child{margin-bottom:0}
+.about-body strong{color:var(--text);font-weight:600}
+
+.ladder{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ladder li{
+  display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:baseline;
+  padding:18px 0;border-bottom:1px solid var(--line);
+}
+.ladder .rank{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;color:var(--brass);
+  grid-row:span 2;padding-top:5px;
+}
+.ladder h4{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:1.12rem;font-weight:600;margin:0}
+.ladder p{margin:0;font-size:.92rem;color:var(--muted)}
+
+/* ============================================================
+   COLLECTION
+   ============================================================ */
+.collection{background:linear-gradient(180deg,var(--abyss),var(--hull) 30%,var(--hull) 70%,var(--abyss))}
+.col-head{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between;margin-bottom:34px}
+
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:34px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;
+  padding:9px 15px;background:transparent;border:1px solid var(--line-strong);color:var(--muted);
+  cursor:pointer;transition:.2s var(--ease);
+}
+.chip:hover{color:var(--text);border-color:var(--brass)}
+.chip[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:var(--abyss)}
+
+.search{position:relative;flex:1 1 220px;max-width:280px}
+.search input{
+  width:100%;background:rgba(140,175,215,.06);border:1px solid var(--line-strong);
+  padding:11px 14px 11px 36px;font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;
+}
+.search input::placeholder{color:var(--muted);opacity:.75}
+.search input:focus{border-color:var(--brass);background:rgba(200,167,90,.06);outline:none}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.55}
+
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.book{
+  position:relative;display:flex;flex-direction:column;
+  background:linear-gradient(155deg,var(--deck),var(--hull));
+  border:1px solid var(--line);padding:26px 24px 20px 32px;
+  transition:transform .3s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease);
+}
+.book::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:6px;
+  background:linear-gradient(180deg,#7d6733,var(--brass) 30%,var(--brass-lit) 50%,var(--brass) 70%,#7d6733);
+  transition:width .3s var(--ease);
+}
+.book:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 18px 40px -22px #000}
+.book:hover::before{width:10px}
+.book .tier{font-family:var(--mono);font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);margin-bottom:14px}
+.book h3{font-family:var(--serif);font-weight:600;font-size:1.24rem;line-height:1.3;margin:0 0 5px}
+.book .by{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin:0 0 14px}
+.book p{font-size:.92rem;color:var(--muted);margin:0 0 20px;flex:1}
+.book-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.book-foot .callno{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;color:var(--muted)}
+.dl{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+  background:none;border:0;color:var(--brass-lit);cursor:pointer;padding:4px 0;
+  display:inline-flex;align-items:center;gap:7px;transition:gap .2s var(--ease),color .2s var(--ease);
+}
+.dl:hover{gap:11px;color:var(--text)}
+.empty{
+  grid-column:1/-1;text-align:center;padding:56px 20px;border:1px dashed var(--line-strong);
+  color:var(--muted);font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;
+}
+
+/* ============================================================
+   SERVICES
+   ============================================================ */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.svc article{background:var(--abyss);padding:34px 28px;transition:background .3s var(--ease)}
+.svc article:hover{background:var(--hull)}
+.svc .ico{width:30px;height:30px;color:var(--brass);margin-bottom:20px}
+.svc h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.05em;font-size:1.2rem;font-weight:600;margin:0 0 10px}
+.svc p{margin:0;font-size:.93rem;color:var(--muted)}
+
+/* ============================================================
+   JOURNAL
+   ============================================================ */
+.journal{background:var(--hull);border-block:1px solid var(--line)}
+.posts{border-top:1px solid var(--line)}
+.post{
+  display:grid;grid-template-columns:auto 1fr auto;gap:10px 28px;align-items:center;
+  padding:24px 4px;border-bottom:1px solid var(--line);text-decoration:none;
+  transition:padding-left .3s var(--ease),background .3s var(--ease);
+}
+.post:hover{padding-left:16px;background:rgba(140,175,215,.04)}
+.post .date{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--brass);white-space:nowrap}
+.post h3{font-family:var(--serif);font-weight:600;font-size:1.16rem;margin:0;line-height:1.35}
+.post .read{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;color:var(--muted);white-space:nowrap;text-transform:uppercase}
+@media(max-width:700px){
+  .post{grid-template-columns:1fr;gap:6px}
+  .post .read{display:none}
+}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap) clamp(40px,7vw,80px);align-items:start}
+@media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
+.field{margin-bottom:18px}
+.field label{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.field input,.field textarea,.field select{
+  width:100%;background:rgba(140,175,215,.06);border:1px solid var(--line-strong);
+  padding:13px 15px;font-family:var(--serif);font-size:.97rem;transition:border-color .2s,background .2s;
+}
+.field textarea{resize:vertical;min-height:130px}
+.field select{font-family:var(--mono);font-size:.8rem}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--brass);background:rgba(200,167,90,.05);outline:none}
+.field.invalid input,.field.invalid textarea{border-color:#C4614E}
+.err{display:none;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;color:#E08D7B;margin-top:7px;text-transform:uppercase}
+.field.invalid .err{display:block}
+.form-note{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--muted);margin:16px 0 0;text-transform:uppercase}
+.sent{border:1px solid var(--brass);background:rgba(200,167,90,.08);padding:26px;display:none}
+.sent.show{display:block}
+.sent h3{font-family:var(--display);text-transform:uppercase;font-size:1.3rem;margin:0 0 8px;letter-spacing:.05em}
+.sent p{margin:0;color:var(--muted);font-size:.94rem}
+
+.desk{border-top:1px solid var(--line)}
+.desk div{padding:20px 0;border-bottom:1px solid var(--line)}
+.desk dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);margin-bottom:7px}
+.desk dd{margin:0;font-size:.98rem;color:var(--text)}
+.desk dd span{display:block;color:var(--muted);font-size:.88rem}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.foot{padding-block:52px 40px}
+.foot-top{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start;padding-bottom:32px;border-bottom:1px solid var(--line)}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 26px}
+.foot-links a{font-family:var(--mono);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.foot-links a:hover{color:var(--brass-lit)}
+.foot-bottom{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;padding-top:24px;font-family:var(--mono);font-size:.67rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+
+/* ============================================================
+   TOAST + MOTION
+   ============================================================ */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,150%);z-index:90;
+  background:var(--deck);border:1px solid var(--brass);padding:14px 22px;
+  font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;
+  transition:transform .42s var(--ease);max-width:calc(100vw - 32px);text-align:center;
+}
+.toast.show{transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.rise{opacity:0;transform:translateY(20px);animation:rise .85s var(--ease) forwards}
+.rise:nth-child(2){animation-delay:.1s}
+.rise:nth-child(3){animation-delay:.2s}
+.rise:nth-child(4){animation-delay:.3s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .rise{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== MASTHEAD ===================== -->
+<header class="masthead" id="masthead">
+  <div class="shell">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"><span>W</span></span>
+      <span>
+        <span class="brand-name">Wardroom</span>
+        <span class="brand-sub">Professional Reading</span>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#about">Library</a>
+      <a href="#collection">Collection</a>
+      <a href="#services">Services</a>
+      <a href="#journal">Articles</a>
+      <a class="nav-cta" href="#contact">Request a title</a>
+    </nav>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><i></i></button>
+  </div>
+</header>
+
+<main>
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="grid"></div>
+    <div class="glow"></div>
+    <svg viewBox="0 0 1200 700" preserveAspectRatio="none">
+      <g fill="none" stroke="#8CAFD7" stroke-opacity=".13" stroke-width="1">
+        <path d="M-40 520 C 220 470 380 560 620 500 S 1000 400 1240 460"/>
+        <path d="M-40 570 C 240 520 400 610 640 545 S 1010 450 1240 505"/>
+        <path d="M-40 622 C 260 575 420 660 660 592 S 1020 500 1240 552"/>
+        <path d="M-40 676 C 280 630 440 710 680 640 S 1030 552 1240 600"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="shell">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow rise">Est. Library · Marine Corps Professional Development</p>
+        <h1 class="rise">Read what<br>command<em>demands.</em></h1>
+        <p class="intro rise">A working library of leadership texts, campaign studies and doctrine commentary — indexed by echelon, cleared for download, built for people who lead under load.</p>
+        <div class="actions rise">
+          <a class="btn" href="#collection">Browse the collection</a>
+          <a class="btn ghost" href="#about">How the program works</a>
+        </div>
+      </div>
+
+      <aside class="selection rise" aria-label="This quarter's selection">
+        <span class="tag">Commandant's selection · Q3</span>
+        <h3>Command Culture</h3>
+        <p class="by">Jörg Muth</p>
+        <p>A comparison of how American and German armies taught their officers to think between the wars — and why one produced initiative while the other produced compliance.</p>
+        <div class="meta">
+          <span class="callno">CALL 355.33 / MUT</span>
+          <button class="dl" data-title="Command Culture" data-file="">Download PDF <span aria-hidden="true">→</span></button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="status-strip">
+      <span><span class="dot" aria-hidden="true"></span>Catalog current to <b>24 AUG 2026</b></span>
+      <span><b>148</b> titles on shelf</span>
+      <span><b>12</b> added this quarter</span>
+      <span>Offline packs <b>available</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="section" id="about">
+  <div class="shell">
+    <div class="about-grid">
+      <div class="about-body reveal">
+        <p class="eyebrow">About the library</p>
+        <h2 class="h2">A reading program,<br>not a book pile.</h2>
+        <p>Wardroom exists because professional judgment is trained, not issued. Every title here was selected by serving officers and senior enlisted leaders for one reason: it changes how a leader reads a situation.</p>
+        <p>The collection is <strong>tiered by echelon</strong>. A fire team leader and a battalion commander face different problems, so they get different shelves. Start at your level, finish the tier, move up. Nothing on the list is optional reading dressed up as required.</p>
+        <p>Everything is available as a download. Take it to the field, read it off-grid, return it never — the file is yours.</p>
+      </div>
+
+      <ol class="ladder reveal" aria-label="Reading tiers by echelon">
+        <li>
+          <span class="rank">TIER 01</span>
+          <h4>Enlisted</h4>
+          <p>Small-unit leadership, discipline, and the weight of the first stripe.</p>
+        </li>
+        <li>
+          <span class="rank">TIER 02</span>
+          <h4>Junior Officer</h4>
+          <p>Tactics, initiative, and the gap between the plan and the ground.</p>
+        </li>
+        <li>
+          <span class="rank">TIER 03</span>
+          <h4>Field Grade</h4>
+          <p>Operational art, logistics, and commanding people you cannot see.</p>
+        </li>
+        <li>
+          <span class="rank">TIER 04</span>
+          <h4>Strategic</h4>
+          <p>Policy, theory, and the uses and limits of force.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COLLECTION ===================== -->
+<section class="section collection" id="collection">
+  <div class="shell">
+    <div class="col-head reveal">
+      <div>
+        <p class="eyebrow">The collection</p>
+        <h2 class="h2">On the shelf</h2>
+        <p class="lede">Filter by tier or search the catalog. Every entry downloads as a PDF or EPUB.</p>
+      </div>
+    </div>
+
+    <div class="controls reveal">
+      <div class="filters" role="group" aria-label="Filter by tier">
+        <button class="chip" data-tier="all" aria-pressed="true">All tiers</button>
+        <button class="chip" data-tier="Enlisted" aria-pressed="false">Enlisted</button>
+        <button class="chip" data-tier="Junior Officer" aria-pressed="false">Junior Officer</button>
+        <button class="chip" data-tier="Field Grade" aria-pressed="false">Field Grade</button>
+        <button class="chip" data-tier="Strategic" aria-pressed="false">Strategic</button>
+      </div>
+      <div class="search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="search" placeholder="Search title or author" aria-label="Search the catalog">
+      </div>
+    </div>
+
+    <div class="shelf" id="shelf" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ===================== SERVICES ===================== -->
+<section class="section" id="services">
+  <div class="shell">
+    <div class="reveal" style="max-width:620px;margin-bottom:40px">
+      <p class="eyebrow">Library services</p>
+      <h2 class="h2">What the desk does for you</h2>
+    </div>
+    <div class="svc reveal">
+      <article>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+        <h3>Direct download</h3>
+        <p>Every title on the shelf is a single click away in PDF or EPUB. No queue, no waitlist, no returns.</p>
+      </article>
+      <article>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 5h7v15H4z"/><path d="M13 5h7v15h-7z"/><path d="M4 9h7M13 9h7"/></svg>
+        <h3>Curated reading lists</h3>
+        <p>Ready-made sequences for promotion boards, PME courses and unit book circles — ordered, not alphabetized.</p>
+      </article>
+      <article>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h11"/></svg>
+        <h3>Article digest</h3>
+        <p>Monthly summaries of journal and doctrine articles, condensed to what a busy leader can absorb in ten minutes.</p>
+      </article>
+      <article>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4l3 2"/></svg>
+        <h3>Offline field packs</h3>
+        <p>A compressed bundle of a full tier, sized for a phone. Load it before deployment and read where there's no signal.</p>
+      </article>
+      <article>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 4l8 4-8 4-8-4 8-4z"/><path d="M4 12l8 4 8-4"/></svg>
+        <h3>Title requests</h3>
+        <p>Ask for something the shelf doesn't hold. Requests are reviewed weekly and acquisitions posted to the catalog.</p>
+      </article>
+      <article>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 20V8l7-4 7 4v12"/><path d="M10 20v-6h4v6"/></svg>
+        <h3>Unit accounts</h3>
+        <p>Track what your people are reading, assign a tier, and see completion across the unit without chasing paper.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== JOURNAL ===================== -->
+<section class="section journal" id="journal">
+  <div class="shell">
+    <div class="reveal" style="max-width:620px;margin-bottom:34px">
+      <p class="eyebrow">From the reading room</p>
+      <h2 class="h2">Articles &amp; notes</h2>
+    </div>
+    <div class="posts reveal">
+      <a class="post" href="#">
+        <span class="date">18 AUG 2026</span>
+        <h3>What Duffer's Drift still teaches about assumption</h3>
+        <span class="read">7 min read</span>
+      </a>
+      <a class="post" href="#">
+        <span class="date">02 AUG 2026</span>
+        <h3>Mission command is a culture problem before it is a doctrine problem</h3>
+        <span class="read">11 min read</span>
+      </a>
+      <a class="post" href="#">
+        <span class="date">21 JUL 2026</span>
+        <h3>Reading logistics: why the boring chapters decide the campaign</h3>
+        <span class="read">9 min read</span>
+      </a>
+      <a class="post" href="#">
+        <span class="date">05 JUL 2026</span>
+        <h3>How to run a unit book circle that people actually attend</h3>
+        <span class="read">6 min read</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="section" id="contact">
+  <div class="shell">
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="eyebrow">Contact</p>
+        <h2 class="h2">Request a title</h2>
+        <p class="lede" style="margin-bottom:30px">Tell the desk what you need and why it belongs on the shelf. Acquisitions are reviewed every Friday.</p>
+
+        <form id="form" novalidate>
+          <div class="field">
+            <label for="name">Name and rank</label>
+            <input id="name" name="name" type="text" required autocomplete="name">
+            <span class="err">Enter your name and rank.</span>
+          </div>
+          <div class="field">
+            <label for="email">Official email</label>
+            <input id="email" name="email" type="email" required autocomplete="email">
+            <span class="err">Enter a valid email address.</span>
+          </div>
+          <div class="field">
+            <label for="topic">Reason for contact</label>
+            <select id="topic" name="topic">
+              <option>Request a title</option>
+              <option>Report a broken download</option>
+              <option>Set up a unit account</option>
+              <option>Submit an article</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Details</label>
+            <textarea id="message" name="message" required></textarea>
+            <span class="err">Tell us what you need.</span>
+          </div>
+          <button class="btn" type="submit">Send request</button>
+          <p class="form-note">Response within two working days.</p>
+        </form>
+
+        <div class="sent" id="sent" role="status">
+          <h3>Request received</h3>
+          <p>The desk has your message. You'll get a reply at the address you gave within two working days.</p>
+        </div>
+      </div>
+
+      <dl class="desk reveal">
+        <div>
+          <dt>Library desk</dt>
+          <dd>library@wardroom.mil.ph<span>General enquiries and acquisitions</span></dd>
+        </div>
+        <div>
+          <dt>Location</dt>
+          <dd>Marine Barracks Rudiardo Brown<span>Fort Bonifacio, Taguig City</span></dd>
+        </div>
+        <div>
+          <dt>Reading room hours</dt>
+          <dd>Mon–Fri, 0800–1700<span>Downloads available around the clock</span></dd>
+        </div>
+        <div>
+          <dt>Unit accounts</dt>
+          <dd>units@wardroom.mil.ph<span>Rosters, tier assignment, completion reports</span></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="foot">
+  <div class="shell">
+    <div class="foot-top">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><span>W</span></span>
+        <span>
+          <span class="brand-name">Wardroom</span>
+          <span class="brand-sub">Professional Reading</span>
+        </span>
+      </a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#about">Library</a>
+        <a href="#collection">Collection</a>
+        <a href="#services">Services</a>
+        <a href="#journal">Articles</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 Wardroom Library. All rights reserved.</span>
+      <span>Read. Decide. Lead.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   CATALOG — swap these entries for your own holdings.
+   `file` takes the real download URL; leave empty to show the toast.
+   ============================================================ */
+const CATALOG = [
+  { t:"Small Unit Leadership", a:"Dandridge M. Malone", tier:"Enlisted", call:"355.33 / MAL",
+    d:"A plain-spoken manual on what a leader actually does at the team and squad level — standards, presence, and the daily grind of making people better.", file:"" },
+  { t:"Extreme Ownership", a:"Jocko Willink & Leif Babin", tier:"Enlisted", call:"658.4 / WIL",
+    d:"Combat leadership translated into accountability. Useful for anyone who has ever blamed a failure on the level above them.", file:"" },
+  { t:"Gates of Fire", a:"Steven Pressfield", tier:"Enlisted", call:"813.54 / PRE",
+    d:"A novel of Thermopylae that gets closer to the psychology of the ranks than most histories manage.", file:"" },
+  { t:"The Defence of Duffer's Drift", a:"Ernest D. Swinton", tier:"Junior Officer", call:"355.42 / SWI",
+    d:"Six dreams, six defeats, six lessons. The shortest and sharpest tactical primer ever written for a junior leader.", file:"" },
+  { t:"Infantry Attacks", a:"Erwin Rommel", tier:"Junior Officer", call:"940.4 / ROM",
+    d:"First-hand small-unit actions from 1914–18, written by a company commander before he was a field marshal. Terrain, tempo, and nerve.", file:"" },
+  { t:"Once an Eagle", a:"Anton Myrer", tier:"Junior Officer", call:"813.54 / MYR",
+    d:"Two officers, two career philosophies, fifty years. Still the sharpest fiction on ambition versus service.", file:"" },
+  { t:"The Face of Battle", a:"John Keegan", tier:"Field Grade", call:"355.02 / KEE",
+    d:"Agincourt, Waterloo and the Somme examined from the soldier's eye level. Changes how you read every battle account afterward.", file:"" },
+  { t:"Supplying War", a:"Martin van Creveld", tier:"Field Grade", call:"355.41 / CRE",
+    d:"Logistics from Wallenstein to Patton. The argument that campaigns are decided long before contact.", file:"" },
+  { t:"Command Culture", a:"Jörg Muth", tier:"Field Grade", call:"355.33 / MUT",
+    d:"How two armies educated their officers between the wars, and why one produced initiative while the other produced compliance.", file:"" },
+  { t:"On War", a:"Carl von Clausewitz", tier:"Strategic", call:"355.02 / CLA",
+    d:"The foundation text on friction, chance and the political nature of war. Read Book One first; return to it every few years.", file:"" },
+  { t:"The Art of War", a:"Sun Tzu", tier:"Strategic", call:"355.02 / SUN",
+    d:"Terse, ancient, and endlessly misquoted. Read it as a treatise on knowing conditions, not on clever tricks.", file:"" },
+  { t:"This Kind of War", a:"T. R. Fehrenbach", tier:"Strategic", call:"951.9 / FEH",
+    d:"Korea as a study in unreadiness. The argument that ground held is the only currency policy truly spends.", file:"" }
+];
+
+/* ---------- render ---------- */
+const shelf = document.getElementById('shelf');
+let activeTier = 'all', query = '';
+
+function render(){
+  const q = query.trim().toLowerCase();
+  const list = CATALOG.filter(b =>
+    (activeTier === 'all' || b.tier === activeTier) &&
+    (!q || (b.t + ' ' + b.a).toLowerCase().includes(q))
+  );
+
+  if(!list.length){
+    shelf.innerHTML = '<p class="empty">No titles match that filter — try another tier or clear the search.</p>';
+    return;
+  }
+
+  shelf.innerHTML = list.map(b => `
+    <article class="book">
+      <span class="tier">${b.tier}</span>
+      <h3>${b.t}</h3>
+      <p class="by">${b.a}</p>
+      <p>${b.d}</p>
+      <div class="book-foot">
+        <span class="callno">CALL ${b.call}</span>
+        <button class="dl" data-title="${b.t}" data-file="${b.file}">Download <span aria-hidden="true">→</span></button>
+      </div>
+    </article>`).join('');
+}
+render();
+
+/* ---------- filters + search ---------- */
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed','false'));
+    chip.setAttribute('aria-pressed','true');
+    activeTier = chip.dataset.tier;
+    render();
+  });
+});
+
+let debounce;
+document.getElementById('search').addEventListener('input', e => {
+  clearTimeout(debounce);
+  const v = e.target.value;
+  debounce = setTimeout(() => { query = v; render(); }, 140);
+});
+
+/* ---------- downloads ---------- */
+const toast = document.getElementById('toast');
+let toastTimer;
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+}
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.dl');
+  if(!btn) return;
+  const file = btn.dataset.file;
+  if(file){ window.location.href = file; return; }
+  showToast('Preparing “' + btn.dataset.title + '”');
+});
+
+/* ---------- nav ---------- */
+const burger = document.getElementById('burger');
+const nav = document.getElementById('nav');
+burger.addEventListener('click', () => {
+  const open = burger.getAttribute('aria-expanded') === 'true';
+  burger.setAttribute('aria-expanded', String(!open));
+  burger.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+  nav.classList.toggle('is-open', !open);
+});
+nav.addEventListener('click', e => {
+  if(e.target.tagName === 'A'){
+    nav.classList.remove('is-open');
+    burger.setAttribute('aria-expanded','false');
+  }
+});
+
+/* ---------- sticky header + active link ---------- */
+const masthead = document.getElementById('masthead');
+const links = [...document.querySelectorAll('.nav a[href^="#"]')];
+const sections = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+
+function onScroll(){
+  masthead.classList.toggle('is-stuck', window.scrollY > 12);
+  const y = window.scrollY + 140;
+  let current = null;
+  sections.forEach((s, i) => { if(s.offsetTop <= y) current = links[i]; });
+  links.forEach(l => l.classList.remove('is-active'));
+  if(current) current.classList.add('is-active');
+}
+window.addEventListener('scroll', onScroll, { passive:true });
+onScroll();
+
+/* ---------- reveal on scroll ---------- */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+  });
+}, { threshold:.12, rootMargin:'0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- contact form ---------- */
+const form = document.getElementById('form');
+const sent = document.getElementById('sent');
+
+function validate(input){
+  const wrap = input.closest('.field');
+  const value = input.value.trim();
+  let ok = !!value;
+  if(ok && input.type === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+  wrap.classList.toggle('invalid', !ok);
+  return ok;
+}
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const fields = [...form.querySelectorAll('input[required], textarea[required]')];
+  const valid = fields.map(validate).every(Boolean);
+  if(!valid){ fields.find(f => f.closest('.field').classList.contains('invalid')).focus(); return; }
+
+  /* Wire this to your endpoint, e.g. fetch('/api/requests', {method:'POST', body:new FormData(form)}) */
+  form.style.display = 'none';
+  sent.classList.add('show');
+  sent.scrollIntoView({ block:'center', behavior:'smooth' });
+});
+
+form.querySelectorAll('input, textarea').forEach(el => {
+  el.addEventListener('blur', () => { if(el.hasAttribute('required')) validate(el); });
+  el.addEventListener('input', () => el.closest('.field').classList.remove('invalid'));
+});
+</script>
+</body>
+</html>
